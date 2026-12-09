@@ -1,3 +1,4 @@
+import "./attendance-dashboard.css";
 import { useLocalizedLabels } from "@/components/ui/LocalizedText";
 import { getFormattingLocale } from "@/lib/formatting-locale";
 import { LocalizedText } from "@/components/ui/LocalizedText";
@@ -340,8 +341,9 @@ export default function AttendanceDashboardPage() {
   ];
 
   return (
-    <PageShell>
+    <PageShell className="attendance-dashboard">
       <PageHeader
+        className="attendance-heading"
         size="prominent"
         icon={BarChart3}
         title={<span className="inline-flex items-center gap-2">{t('attendance.dashboardTitle')} <AiBadge label={t('attendance.aiInsights')} /></span>}
@@ -349,7 +351,7 @@ export default function AttendanceDashboardPage() {
       />
 
       {/* Stats Cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 mb-4">
+      <div className="attendance-stats grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 mb-4">
         {stats.map((s) => {
           const isClickable = s.category !== null;
           const content = (
@@ -759,7 +761,7 @@ export default function AttendanceDashboardPage() {
 
 
       {/* Quick Links */}
-      <div className="flex gap-2.5 mb-4">
+      <div className="attendance-actions flex flex-wrap gap-2.5 mb-4">
         <Link
           to="/attendance/regularizations"
           className="inline-flex items-center gap-2 px-3 py-2 bg-card border border-border rounded-md text-[13px] font-medium text-muted-foreground hover:bg-muted transition-colors"
@@ -777,15 +779,15 @@ export default function AttendanceDashboardPage() {
       </div>
 
       {/* Date & Department Filters */}
-      <div className="bg-card rounded-lg border border-border p-4 mb-4">
+      <div className="attendance-filters bg-card rounded-lg border border-border p-4 mb-4">
         <div className="flex items-center gap-2 mb-3">
           <Filter className="h-4 w-4 text-muted-foreground" />
           <h3 className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{t('attendance.filters')}</h3>
         </div>
-        <div className="flex flex-wrap items-end gap-3">
+        <div className="attendance-filter-fields flex flex-wrap items-end gap-3">
           <div>
-            <label className="block text-xs font-medium text-muted-foreground mb-1">{t('attendance.month')}</label>
-            <select
+            <label htmlFor="attendance-filter-month" className="block text-xs font-medium text-muted-foreground mb-1">{t('attendance.month')}</label>
+            <select id="attendance-filter-month"
               value={month}
               onChange={(e) => { setMonth(Number(e.target.value)); setPage(1); }}
               className="bg-card text-foreground px-3 py-2 border border-border rounded-md text-[13px]"
@@ -796,8 +798,8 @@ export default function AttendanceDashboardPage() {
             </select>
           </div>
           <div>
-            <label className="block text-xs font-medium text-muted-foreground mb-1">{t('attendance.year')}</label>
-            <select
+            <label htmlFor="attendance-filter-year" className="block text-xs font-medium text-muted-foreground mb-1">{t('attendance.year')}</label>
+            <select id="attendance-filter-year"
               value={year}
               onChange={(e) => { setYear(Number(e.target.value)); setPage(1); }}
               className="bg-card text-foreground px-3 py-2 border border-border rounded-md text-[13px]"
@@ -808,8 +810,8 @@ export default function AttendanceDashboardPage() {
             </select>
           </div>
           <div>
-            <label className="block text-xs font-medium text-muted-foreground mb-1">{t('attendance.department')}</label>
-            <select
+            <label htmlFor="attendance-filter-department" className="block text-xs font-medium text-muted-foreground mb-1">{t('attendance.department')}</label>
+            <select id="attendance-filter-department"
               value={departmentId ?? ""}
               onChange={(e) => { setDepartmentId(e.target.value ? Number(e.target.value) : undefined); setPage(1); }}
               className="bg-card text-foreground px-3 py-2 border border-border rounded-md text-[13px]"
@@ -821,8 +823,8 @@ export default function AttendanceDashboardPage() {
             </select>
           </div>
           <div>
-            <label className="block text-xs font-medium text-muted-foreground mb-1"><LocalizedText translationKey="attendance.location" /></label>
-            <select
+            <label htmlFor="attendance-filter-location" className="block text-xs font-medium text-muted-foreground mb-1"><LocalizedText translationKey="attendance.location" /></label>
+            <select id="attendance-filter-location"
               value={locationId ?? ""}
               onChange={(e) => { setLocationId(e.target.value ? Number(e.target.value) : undefined); setPage(1); }}
               className="bg-card text-foreground px-3 py-2 border border-border rounded-md text-[13px]"
@@ -834,8 +836,8 @@ export default function AttendanceDashboardPage() {
             </select>
           </div>
           <div>
-            <label className="block text-xs font-medium text-muted-foreground mb-1"><LocalizedText translationKey="common.role" /></label>
-            <select
+            <label htmlFor="attendance-filter-role" className="block text-xs font-medium text-muted-foreground mb-1"><LocalizedText translationKey="common.role" /></label>
+            <select id="attendance-filter-role"
               value={roleFilter}
               onChange={(e) => { setRoleFilter(e.target.value); setPage(1); }}
               className="bg-card text-foreground px-3 py-2 border border-border rounded-md text-[13px]"
@@ -847,8 +849,8 @@ export default function AttendanceDashboardPage() {
             </select>
           </div>
           <div>
-            <label className="block text-xs font-medium text-muted-foreground mb-1"><LocalizedText translationKey="leave.dashboard.searchEmployee" /></label>
-            <input
+            <label htmlFor="attendance-filter-search" className="block text-xs font-medium text-muted-foreground mb-1"><LocalizedText translationKey="leave.dashboard.searchEmployee" /></label>
+            <input id="attendance-filter-search"
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
@@ -1050,7 +1052,7 @@ export default function AttendanceDashboardPage() {
       )}
 
       {/* Attendance Records Table */}
-      <div className="bg-card rounded-lg border border-border overflow-x-auto -mx-4 lg:mx-0">
+      <div className="attendance-records bg-card rounded-lg border border-border overflow-x-auto" role="region" aria-label={t("attendance.recordsTitle", { month: months.find((m) => m.value === month)?.label, year })} tabIndex={0}>
         <div className="px-4 py-2.5 border-b border-border">
           <h2 className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
             {t('attendance.recordsTitle', { month: months.find((m) => m.value === month)?.label, year })}
