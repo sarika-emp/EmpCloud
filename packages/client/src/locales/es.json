@@ -6501,6 +6501,12 @@
     }
   },
   "settingsPage": {
+    "directory": {
+      "searchDepartments": "Buscar departamentos…",
+      "searchLocations": "Buscar ubicaciones…",
+      "noMatches": "No se encontraron coincidencias. Prueba otra búsqueda.",
+      "pageSummary": "Página {{page}} de {{pages}} · {{total}} resultados"
+    },
     "loading": "Cargando configuración...",
     "header": {
       "title": "Configuración de la organización",

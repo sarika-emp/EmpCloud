@@ -6501,6 +6501,12 @@
     }
   },
   "settingsPage": {
+    "directory": {
+      "searchDepartments": "搜索部门…",
+      "searchLocations": "搜索地点…",
+      "noMatches": "未找到匹配结果。请尝试其他搜索。",
+      "pageSummary": "第 {{page}} 页，共 {{pages}} 页 · {{total}} 条结果"
+    },
     "loading": "正在加载设置...",
     "header": {
       "title": "组织设置",

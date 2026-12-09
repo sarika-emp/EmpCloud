@@ -6501,6 +6501,12 @@
     }
   },
   "settingsPage": {
+    "directory": {
+      "searchDepartments": "部署を検索…",
+      "searchLocations": "拠点を検索…",
+      "noMatches": "一致する結果がありません。別の検索をお試しください。",
+      "pageSummary": "{{page}} / {{pages}} ページ · {{total}} 件"
+    },
     "loading": "設定を読み込んでいます...",
     "header": {
       "title": "組織設定",

@@ -6497,6 +6497,12 @@
     }
   },
   "settingsPage": {
+    "directory": {
+      "searchDepartments": "Search departments…",
+      "searchLocations": "Search locations…",
+      "noMatches": "No matches found. Try another search.",
+      "pageSummary": "Page {{page}} of {{pages}} · {{total}} results"
+    },
     "loading": "Loading settings...",
     "header": {
       "title": "Organization Settings",

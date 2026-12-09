@@ -1,0 +1,53 @@
+.organization-settings { max-width: 1440px; margin-inline: auto; padding-block: 6px 24px; }
+.settings-heading { padding: 4px 0 8px; }
+.settings-heading h1 { font-size: 27px; font-weight: 650; letter-spacing: -.025em; }
+.settings-heading p { line-height: 1.6; margin-top: 6px; max-width: 65ch; }
+.settings-company,.settings-directory { border-radius: 16px; padding: 24px; box-shadow: 0 2px 5px #0f172a04; }
+.settings-company > div:first-child,.settings-directory > div:first-child { gap: 12px; margin-bottom: 22px; }
+.settings-company > div:first-child > div > svg,.settings-directory > div:first-child > div > svg { box-sizing: content-box; padding: 10px; background: hsl(var(--muted)); border-radius: 11px; flex-shrink: 0; }
+.settings-company h2,.settings-directory h2 { font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+.settings-company > div:first-child > button,.settings-directory > div:first-child > button { min-height: 38px; padding: 8px 13px; border: 1px solid hsl(var(--border)); border-radius: 9px; flex-shrink: 0; background: hsl(var(--card)); }
+.settings-company-fields { gap: 22px 30px; }
+.settings-company-fields > div { min-width: 0; }
+.settings-company-fields > div > p:first-child { font-size: 12px; margin-bottom: 5px; }
+.settings-company-fields > div > p:last-child { line-height: 1.6; overflow-wrap: anywhere; font-size: 14px; }
+.settings-directories { align-items: start; gap: 22px; }
+.settings-directory ul { margin-top: 4px; }
+.settings-directory li { background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-radius: 10px; min-height: 52px; gap: 14px; padding: 9px 13px; }
+.settings-directory li > span { font-size: 14px; font-weight: 500; min-width: 0; overflow-wrap: anywhere; }
+.settings-directory li > div { flex-shrink: 0; gap: 4px; }
+.settings-directory li button { min-width: 34px; min-height: 34px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; }
+.settings-directory li button:hover { background: hsl(var(--muted)); }
+.settings-directory li button svg { width: 16px; height: 16px; }
+.organization-settings :is(input,select) { min-height: 42px; border-radius: 9px; min-width: 0; }
+.organization-settings :is(button,a,input,select):focus-visible { outline: 3px solid #818cf8; outline-offset: 3px; }
+.organization-settings button { transition: background-color 150ms ease,box-shadow 150ms ease; }
+.organization-settings > .bg-card { border-radius: 16px; box-shadow: 0 2px 5px #0f172a04; }
+.organization-settings > .bg-card > p { max-width: 85ch; line-height: 1.65; }
+.organization-settings pre { max-width: 100%; }
+@media(max-width:767px) {
+  .organization-settings { padding-top: 0; }
+  .settings-heading h1 { font-size: 24px; }
+  .settings-company,.settings-directory { padding: 17px; }
+  .settings-company-fields { grid-template-columns: 1fr; gap: 18px; }
+  .settings-directories { gap: 18px; }
+  .settings-directory > div:first-child > div { gap: 8px; }
+  .settings-directory li { flex-wrap: wrap; }
+  .settings-directory li > div { margin-inline-start: auto; }
+  .settings-directory form { flex-wrap: wrap; min-width: 0; }
+  .settings-directory form input,.settings-directory form select { flex-basis: 100%; width: 100%; }
+  .settings-company > div:first-child > div { gap: 8px; }
+  .settings-company h2,.settings-directory h2 { font-size: 14px; }
+  .organization-settings > .bg-card { padding: 17px; }
+}
+@media(prefers-reduced-motion:reduce) { .organization-settings button { transition: none; } }
+
+.settings-directory-search { margin-bottom: 14px; }
+.settings-directory-search input { width: 100%; padding: 10px 12px; border: 1px solid hsl(var(--border)); background: hsl(var(--card)); color: hsl(var(--foreground)); font-size: 13px; }
+.settings-directory-pagination { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid hsl(var(--border)); margin-top: 16px; padding-top: 14px; }
+.settings-directory-pagination p { font-size: 12px; color: hsl(var(--muted-foreground)); }
+.settings-directory-pagination > div { display: flex; gap: 6px; }
+.settings-directory-pagination button { min-height: 36px; padding: 7px 11px; border: 1px solid hsl(var(--border)); border-radius: 8px; font-size: 12px; }
+.settings-directory-pagination button:disabled { opacity: .45; cursor: not-allowed; }
+.settings-directory-empty { padding: 28px 12px; text-align: center; color: hsl(var(--muted-foreground)); font-size: 13px; }
+@media(max-width:640px) { .settings-directory-pagination { flex-wrap: wrap; } }

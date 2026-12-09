@@ -6501,6 +6501,12 @@
     }
   },
   "settingsPage": {
+    "directory": {
+      "searchDepartments": "विभाग खोजें…",
+      "searchLocations": "स्थान खोजें…",
+      "noMatches": "कोई परिणाम नहीं मिला। दूसरी खोज आज़माएँ।",
+      "pageSummary": "पृष्ठ {{page}} / {{pages}} · {{total}} परिणाम"
+    },
     "loading": "सेटिंग्स लोड हो रही हैं...",
     "header": {
       "title": "संगठन सेटिंग्स",

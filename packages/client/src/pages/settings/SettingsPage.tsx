@@ -1,3 +1,4 @@
+import "./organization-settings.css";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -65,8 +66,8 @@ export default function SettingsPage() {
   if (isLoading) return <div className="text-muted-foreground">{t("settingsPage.loading")}</div>;
 
   return (
-    <div>
-      <div className="mb-6">
+    <div className="organization-settings">
+      <div className="settings-heading mb-6">
         <h1 className="text-xl font-semibold tracking-tight text-foreground">{t("settingsPage.header.title")}</h1>
         <p className="text-[13px] text-muted-foreground mt-0.5">{t("settingsPage.header.subtitle")}</p>
       </div>
@@ -75,7 +76,7 @@ export default function SettingsPage() {
       {editingOrg ? (
         <OrgEditForm org={org} onClose={() => setEditingOrg(false)} />
       ) : (
-        <div className="bg-card rounded-lg border border-border p-4 mb-6">
+        <div className="settings-company bg-card rounded-lg border border-border p-4 mb-6">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-3">
               <Building2 className="h-5 w-5 text-brand-600 dark:text-brand-400" />
@@ -88,7 +89,7 @@ export default function SettingsPage() {
               <Pencil className="h-3.5 w-3.5" /> {t("settingsPage.actions.edit")}
             </button>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+          <div className="settings-company-fields grid grid-cols-2 md:grid-cols-3 gap-4">
             {[
               ["fields.name", org?.name],
               ["fields.legalName", org?.legal_name],
@@ -109,7 +110,7 @@ export default function SettingsPage() {
         </div>
       )}
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="settings-directories grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Departments */}
         <DepartmentsCard departments={departments || []} />
 
@@ -194,22 +195,22 @@ function OrgEditForm({ org, onClose }: { org: any; onClose: () => void }) {
   ];
 
   return (
-    <form onSubmit={handleSubmit} className="bg-card rounded-lg border border-border p-4 mb-6">
+    <form onSubmit={handleSubmit} className="settings-company bg-card rounded-lg border border-border p-4 mb-6">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-3">
           <Building2 className="h-5 w-5 text-brand-600 dark:text-brand-400" />
           <h2 className="font-semibold text-foreground">{t("settingsPage.company.editTitle")}</h2>
         </div>
-        <button type="button" onClick={onClose} className="text-muted-foreground hover:text-muted-foreground">
+        <button type="button" aria-label={t("common.close")} onClick={onClose} className="text-muted-foreground hover:text-muted-foreground">
           <X className="h-5 w-5" />
         </button>
       </div>
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+      <div className="settings-company-fields grid grid-cols-2 md:grid-cols-3 gap-4">
         {fields.map(([labelKey, key]) => (
           <div key={key}>
-            <label className="block text-xs text-muted-foreground mb-1">{t(`settingsPage.${labelKey}`)}</label>
+            <label htmlFor={`org-setting-${key}`} className="block text-xs text-muted-foreground mb-1">{t(`settingsPage.${labelKey}`)}</label>
             {key === "timezone" ? (
-              <select
+              <select id={`org-setting-${key}`}
                 value={form[key]}
                 onChange={(e) => setForm({ ...form, [key]: e.target.value })}
                 className="w-full px-3 py-2 border border-border rounded-md text-sm bg-card"
@@ -220,7 +221,7 @@ function OrgEditForm({ org, onClose }: { org: any; onClose: () => void }) {
                 ))}
               </select>
             ) : key === "country" ? (
-              <select
+              <select id={`org-setting-${key}`}
                 value={form[key]}
                 onChange={(e) => setForm({ ...form, [key]: e.target.value })}
                 className="w-full px-3 py-2 border border-border rounded-md text-sm bg-card"
@@ -232,7 +233,7 @@ function OrgEditForm({ org, onClose }: { org: any; onClose: () => void }) {
               </select>
             ) : (
               <>
-                <input
+                <input id={`org-setting-${key}`}
                   type={key === "email" ? "email" : "text"}
                   value={form[key]}
                   onChange={(e) => {
@@ -280,6 +281,7 @@ function OrgEditForm({ org, onClose }: { org: any; onClose: () => void }) {
 
 function DepartmentsCard({ departments }: { departments: any[] }) {
   const { t } = useTranslation();
+  const directory = useDirectoryPage(departments);
   const qc = useQueryClient();
   const [newName, setNewName] = useState("");
   const [showAdd, setShowAdd] = useState(false);
@@ -351,7 +353,7 @@ function DepartmentsCard({ departments }: { departments: any[] }) {
   };
 
   return (
-    <div className="bg-card rounded-lg border border-border p-4">
+    <div className="settings-directory bg-card rounded-lg border border-border p-4">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-3">
           <Briefcase className="h-5 w-5 text-brand-600 dark:text-brand-400" />
@@ -393,8 +395,9 @@ function DepartmentsCard({ departments }: { departments: any[] }) {
           {addError && <p className="text-xs text-red-500 mt-1">{addError}</p>}
         </div>
       )}
-      <ul className="space-y-2">
-        {departments.map((d: any) => (
+      <DirectorySearch label={t("settingsPage.directory.searchDepartments")} value={directory.search} onChange={value => { directory.setSearch(value); directory.setPage(1); cancelEdit(); } } />
+      <ul className="space-y-2" aria-label={t("settingsPage.departments.title", { count: departments.length })}>
+        {directory.visible.map((d: any) => (
           <li
             key={d.id}
             className="flex items-center justify-between px-3 py-2 bg-muted rounded-md text-[13px]"
@@ -462,6 +465,7 @@ function DepartmentsCard({ departments }: { departments: any[] }) {
           </li>
         ))}
       </ul>
+      <DirectoryPagination page={directory.page} pages={directory.pages} count={directory.filteredCount} onPage={page => { directory.setPage(page); cancelEdit(); }} />
       {editError && <p className="text-xs text-red-500 mt-2">{editError}</p>}
       {deleteError && <p className="text-xs text-red-500 mt-2">{deleteError}</p>}
     </div>
@@ -474,6 +478,7 @@ function DepartmentsCard({ departments }: { departments: any[] }) {
 
 function LocationsCard({ locations }: { locations: any[] }) {
   const { t } = useTranslation();
+  const directory = useDirectoryPage(locations);
   const qc = useQueryClient();
   const [showAdd, setShowAdd] = useState(false);
   const [locForm, setLocForm] = useState({ name: "", timezone: "" });
@@ -547,7 +552,7 @@ function LocationsCard({ locations }: { locations: any[] }) {
   };
 
   return (
-    <div className="bg-card rounded-lg border border-border p-4">
+    <div className="settings-directory bg-card rounded-lg border border-border p-4">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-3">
           <MapPin className="h-5 w-5 text-brand-600 dark:text-brand-400" />
@@ -608,8 +613,9 @@ function LocationsCard({ locations }: { locations: any[] }) {
         {addError && <p className="text-xs text-red-500 mt-1">{addError}</p>}
         </div>
       )}
-      <ul className="space-y-2">
-        {locations.map((l: any) => (
+      <DirectorySearch label={t("settingsPage.directory.searchLocations")} value={directory.search} onChange={value => { directory.setSearch(value); directory.setPage(1); cancelEdit(); } } />
+      <ul className="space-y-2" aria-label={t("settingsPage.locations.title", { count: locations.length })}>
+        {directory.visible.map((l: any) => (
           <li
             key={l.id}
             className="flex items-center justify-between px-3 py-2 bg-muted rounded-md text-[13px]"
@@ -691,8 +697,37 @@ function LocationsCard({ locations }: { locations: any[] }) {
           </li>
         ))}
       </ul>
+      <DirectoryPagination page={directory.page} pages={directory.pages} count={directory.filteredCount} onPage={page => { directory.setPage(page); cancelEdit(); }} />
       {editError && <p className="text-xs text-red-500 mt-2">{editError}</p>}
       {deleteError && <p className="text-xs text-red-500 mt-2">{deleteError}</p>}
     </div>
   );
+}
+
+const DIRECTORY_PAGE_SIZE = 10;
+
+function useDirectoryPage<T extends { name: string }>(items: T[]) {
+  const { i18n } = useTranslation();
+  const [search, setSearch] = useState("");
+  const [requestedPage, setPage] = useState(1);
+  const term = search.trim().toLocaleLowerCase(i18n.language);
+  const filtered = term ? items.filter(item => item.name.toLocaleLowerCase(i18n.language).includes(term)) : items;
+  const pages = Math.max(1, Math.ceil(filtered.length / DIRECTORY_PAGE_SIZE));
+  // Deleting the last item on a page must never leave an empty, unreachable page.
+  const page = Math.min(requestedPage, pages);
+  return { search, setSearch, setPage, page, pages, filteredCount: filtered.length, visible: filtered.slice((page - 1) * DIRECTORY_PAGE_SIZE, page * DIRECTORY_PAGE_SIZE) };
+}
+
+function DirectorySearch({ label, value, onChange }: { label: string; value: string; onChange: (value: string) => void }) {
+  return <div className="settings-directory-search"><input type="search" aria-label={label} placeholder={label} value={value} onChange={event => onChange(event.target.value)} /></div>;
+}
+
+function DirectoryPagination({ page, pages, count, onPage }: { page: number; pages: number; count: number; onPage: (page: number) => void }) {
+  const { t, i18n } = useTranslation();
+  const format = (value: number) => new Intl.NumberFormat(i18n.language).format(value);
+  if (count === 0) return <p className="settings-directory-empty" role="status">{t("settingsPage.directory.noMatches")}</p>;
+  return <div className="settings-directory-pagination">
+    <p aria-live="polite">{t("settingsPage.directory.pageSummary", { page: format(page), pages: format(pages), total: format(count) })}</p>
+    {pages > 1 && <div><button type="button" disabled={page <= 1} onClick={() => onPage(page - 1)}>{t("common.previous")}</button><button type="button" disabled={page >= pages} onClick={() => onPage(page + 1)}>{t("common.next")}</button></div>}
+  </div>;
 }

@@ -6501,6 +6501,12 @@
     }
   },
   "settingsPage": {
+    "directory": {
+      "searchDepartments": "Pesquisar departamentos…",
+      "searchLocations": "Pesquisar locais…",
+      "noMatches": "Nenhum resultado encontrado. Tente outra pesquisa.",
+      "pageSummary": "Página {{page}} de {{pages}} · {{total}} resultados"
+    },
     "loading": "Carregando configurações...",
     "header": {
       "title": "Configurações da organização",

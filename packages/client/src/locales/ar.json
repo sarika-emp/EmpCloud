@@ -6868,6 +6868,12 @@
     }
   },
   "settingsPage": {
+    "directory": {
+      "searchDepartments": "البحث عن الأقسام…",
+      "searchLocations": "البحث عن المواقع…",
+      "noMatches": "لا توجد نتائج مطابقة. جرّب بحثًا آخر.",
+      "pageSummary": "الصفحة {{page}} من {{pages}} · {{total}} نتيجة"
+    },
     "loading": "جارٍ تحميل الإعدادات...",
     "header": {
       "title": "إعدادات المؤسسة",

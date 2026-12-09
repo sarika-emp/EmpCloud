@@ -6501,6 +6501,12 @@
     }
   },
   "settingsPage": {
+    "directory": {
+      "searchDepartments": "Rechercher des services…",
+      "searchLocations": "Rechercher des sites…",
+      "noMatches": "Aucun résultat. Essayez une autre recherche.",
+      "pageSummary": "Page {{page}} sur {{pages}} · {{total}} résultats"
+    },
     "loading": "Chargement des paramètres...",
     "header": {
       "title": "Paramètres de l'organisation",

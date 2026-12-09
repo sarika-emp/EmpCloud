@@ -6501,6 +6501,12 @@
     }
   },
   "settingsPage": {
+    "directory": {
+      "searchDepartments": "Abteilungen suchen…",
+      "searchLocations": "Standorte suchen…",
+      "noMatches": "Keine Treffer. Versuchen Sie eine andere Suche.",
+      "pageSummary": "Seite {{page}} von {{pages}} · {{total}} Ergebnisse"
+    },
     "loading": "Einstellungen werden geladen...",
     "header": {
       "title": "Organisationseinstellungen",
